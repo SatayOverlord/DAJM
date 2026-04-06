@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="sv">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DAJM Medlemsportal</title>
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
     <header>
         <div class="brand">
@@ -13,33 +15,48 @@
             <p>En plats för DAJM-medlemmar att hitta nyheter och evenemang.</p>
         </div>
     </header>
-    <main>
-        <section class="welcome">
-            <h2>Välkommen, medlem!</h2>
-            <p>Denna sida är gjord för DAJM:s medlemmar. Här samlar vi interna uppdateringar och viktig information.</p>
-        </section>
-        <section class="news">
-            <h2>Senaste nytt</h2>
-            <p>Håll dig uppdaterad med det senaste nytt från DAJM!</p>
-            <div id="news-cards">
-                <p>Hämtar nyheter…</p>
-            </div>
-        </section>
-        <section class="contact">
-            <h2>Kontakt & stöd</h2>
-            <p>Har du frågor eller behöver hjälp? Gå med i DAJM:s Discord och skriv i kanalen <strong>#support</strong> eller kontakta styrelsen direkt där.</p>
-        </section>
-        <section class="members">
-            <h2>Medlemslista</h2>
-            <p>Här visas de registrerade DAJM-medlemmarna.</p>
-            <div id="member-list">
-                <p>Hämtar medlemsuppgifter…</p>
-            </div>
-        </section>
-    </main>
+    <div class="content-wrapper">
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <h3>Meny</h3>
+                <ul>
+                    <li><a href="results/results.html">Fotbolls VM 2026</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <div class="main-content">
+            <main>
+                <section class="welcome">
+                    <h2>Välkommen, medlem!</h2>
+                    <p>Denna sida är gjord för DAJM:s medlemmar. Här samlar vi interna uppdateringar och viktig
+                        information.</p>
+                </section>
+                <section class="news">
+                    <h2>Senaste nytt</h2>
+                    <p>Håll dig uppdaterad med det senaste nytt från DAJM!</p>
+                    <div id="news-cards">
+                        <p>Hämtar nyheter…</p>
+                    </div>
+                </section>
+                <section class="contact">
+                    <h2>Kontakt & stöd</h2>
+                    <p>Har du frågor eller behöver hjälp? Gå med i DAJM:s Discord och skriv i kanalen
+                        <strong>#support</strong> eller kontakta styrelsen direkt där.</p>
+                </section>
+                <section class="members">
+                    <h2>Medlemslista</h2>
+                    <p>Här visas de registrerade DAJM-medlemmarna.</p>
+                    <div id="member-list">
+                        <p>Hämtar medlemsuppgifter…</p>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
     <footer>
         <p>&copy; 2026 DAJM. Endast för registrerade medlemmar.</p>
     </footer>
     <script src="script.js"></script>
 </body>
+
 </html>
