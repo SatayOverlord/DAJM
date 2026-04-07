@@ -1,5 +1,6 @@
 const resultsDataUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSfhX0Vdr_TaZqGX2pedGX1ZQyA3wBpunq1QF6E4F2ffHN8GTz1PxqXt8pRgBteJw25i8T0EhY5YS5p/pub?gid=2125972032&single=true&output=csv';
 
+// This page is for Football World Cup standings and match result data.
 function parseCsv(text) {
     const lines = text.trim().split('\n');
     const headers = lines.shift().split(',').map(h => h.trim());
@@ -21,11 +22,14 @@ function renderResults(data) {
         return;
     }
 
-    const headers = Object.keys(data[0]);
+    const availableHeaders = Object.keys(data[0]);
+    const headerMap = availableHeaders.reduce((map, header) => {
+        map[header.toLowerCase()] = header;
+        return map;
+    }, {});
 
-    const pointsColumn = headers.find(h =>
-        /poängs/i.test(h)
-    );
+    const pointsColumn = headerMap['poäng'] || Object.keys(headerMap).find(h => /poäng/.test(h));
+    const personColumn = headerMap['person'] || headerMap['namn'] || headerMap['name'];
 
     if (pointsColumn) {
         data.sort((a, b) => {
@@ -35,10 +39,21 @@ function renderResults(data) {
         });
     }
 
+    const columns = [
+        { label: 'Placering', type: 'rank' },
+        personColumn ? { key: personColumn, label: 'Person' } : null,
+        pointsColumn ? { key: pointsColumn, label: 'Poäng' } : null
+    ].filter(Boolean);
+
+    if (columns.length === 1) {
+        container.innerHTML = '<p>Ingen resultatinformation hittades.</p>';
+        return;
+    }
+
     const rows = data.map((item, index) => `
         <tr>
             <td><strong>${index + 1}</strong></td>
-            ${headers.map(header => `<td>${item[header] || ''}</td>`).join('')}
+            ${columns.slice(1).map(col => `<td>${item[col.key] || ''}</td>`).join('')}
         </tr>
     `).join('');
 
@@ -46,8 +61,7 @@ function renderResults(data) {
         <table class="results-table">
             <thead>
                 <tr>
-                    <th>Placering</th>
-                    ${headers.map(header => `<th>${header}</th>`).join('')}
+                    ${columns.map(col => `<th>${col.label}</th>`).join('')}
                 </tr>
             </thead>
             <tbody>${rows}</tbody>
